@@ -1,6 +1,7 @@
 import tempfile
 from pathlib import Path
 
+from io import StringIO
 from django.contrib.auth import get_user_model
 from django.core.management import call_command
 from django.core.management.base import CommandError
@@ -29,7 +30,7 @@ class VersaoTests(TestCase):
         with tempfile.TemporaryDirectory() as pasta:
             arquivo = Path(pasta) / 'versao.py'
             arquivo.write_text('VERSAO = "1.0.0"\n', encoding='utf-8')
-            call_command('atualizar_versao', 'minor', arquivo=str(arquivo), stdout=open('/dev/null', 'w'))
+            call_command('atualizar_versao', 'minor', arquivo=str(arquivo), stdout=StringIO())
             self.assertEqual(ler_versao(arquivo), '1.1.0')
             with self.assertRaises(CommandError):
                 call_command('atualizar_versao', 'xyz', arquivo=str(arquivo))
